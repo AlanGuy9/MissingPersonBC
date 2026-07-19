@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 
+<!-- Testing -->
+ <!--Testing again-->
+
 <html lang="en">
     <!-- had to look up how to even leave comments. so different than//-->
 <head>
@@ -45,6 +48,10 @@
         <!--Never used leaflet so needed AI for this part-->
         <div id="map-container">
         <div id="map"></div>
+        <div id="map-legend">
+            <span class="legend-item"><img src="images/red_person.png" alt="Homicide marker" class="legend-icon"> Homicide</span>
+            <span class="legend-item"><img src="images/blue_person.png" alt="Missing person marker" class="legend-icon"> Missing</span>
+        </div>
         </div>
 
         <!--side bar for changing what we look for-->
@@ -64,12 +71,15 @@
 
         <div id="age-filter">
             <h3>Age Filter</h3>
-        <div class="age-input-container">
-                <!--I wanted the age to be a sliding bar but dont know how-->
-                <input type="number" id="min-age" placeholder="Min Age">
-                <input type="number" id="max-age" placeholder="Max Age">
-        </div>
-            <button id="filter-age">Filter by Age</button>
+            <div class="age-values">
+                <span id="age-min-label">0</span> &ndash; <span id="age-max-label">100</span> years
+            </div>
+            <div class="age-slider-container">
+                <div class="age-track"></div>
+                <div class="age-track-fill" id="age-track-fill"></div>
+                <input type="range" id="age-min" class="age-range" min="0" max="100" value="0" step="1">
+                <input type="range" id="age-max" class="age-range" min="0" max="100" value="100" step="1">
+            </div>
         </div>
 
          <!--Thought I would add a tip line to fill in the space in the bottom right-->

@@ -6,7 +6,6 @@ body {
   margin: 0;
   padding: 0;
   color: #222;
-  overflow: hidden;  
 }
 
 /*found this online to help get the size I want for the map*/
@@ -94,6 +93,15 @@ h1 {
 
 #index-box {
     flex: 1.3;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-self: flex-start;
+    margin-top: 30px;
+    padding: 22px;
+    background: rgba(255,255,255,0.85);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
 }
 
 #index-box h2, #index-box h3 {
@@ -101,32 +109,110 @@ h1 {
     font-weight: bold;
 }
 
+#gender-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
 #index-box button {
     width: 100%;
-    padding: 8px;
-    background: #877c7c;
-    border: 2px solid black;
-    border-radius: 5px;
+    padding: 10px 16px;
+    background: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+    border-radius: 999px;
     cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95em;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+#index-box button:hover {
+    background-color: rgb(19, 64, 93);
+    color: #fff;
+    border-color: rgb(19, 64, 93);
+    transform: translateY(-1px);
+}
+
+.age-values {
+    text-align: center;
     font-weight: bold;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
 }
 
-#index-box button:hover{
-    background-color: rgb(207, 207, 207);
-    color: rgb(102, 53, 53);
+.age-slider-container {
+    position: relative;
+    height: 20px;
+    margin: 0 6px 10px;
 }
 
-.age-input-container {
-    display: flex;
-    justify-content: space-between;
-    gap: 5px;
+.age-track {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #ccc;
+    border-radius: 2px;
+    transform: translateY(-50%);
 }
 
-.age-input-container input {
-    width: 48%;
-    padding: 4px;
-    border: 1px solid #333;
-    border-radius: 4px;
+.age-track-fill {
+    position: absolute;
+    top: 50%;
+    height: 4px;
+    background: rgb(19, 64, 93);
+    border-radius: 2px;
+    transform: translateY(-50%);
+}
+
+.age-range {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transform: translateY(-50%);
+}
+
+.age-range::-webkit-slider-runnable-track {
+    -webkit-appearance: none;
+    background: transparent;
+}
+
+.age-range::-moz-range-track {
+    background: transparent;
+}
+
+.age-range::-webkit-slider-thumb {
+    pointer-events: auto;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgb(19, 64, 93);
+    border: 2px solid white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    cursor: pointer;
+}
+
+.age-range::-moz-range-thumb {
+    pointer-events: auto;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgb(19, 64, 93);
+    border: 2px solid white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    cursor: pointer;
 }
 
 #last-updated {
@@ -160,6 +246,77 @@ h1 {
 .tip-hotline a:hover {
     text-decoration: underline;
     color: rgb(92, 125, 206);
+}
+
+.content-card {
+    padding: 60px;
+    max-width: 1000px;
+    font-size: 1em;
+    margin: auto;
+    background-color: rgba(255,255,255,0.75);
+    border-radius: 5px;
+    display: block;
+}
+
+.content-card.narrow {
+    padding: 40px;
+    max-width: 700px;
+    background-color: rgba(251, 251, 251, 0.6);
+}
+
+.resource-list {
+    font-size: 1.2em;
+    line-height: 2;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.resource-item {
+    margin-bottom: 15px;
+}
+
+.resource-link {
+    display: block;
+    background-color: rgba(251, 251, 251, 0.6);
+    padding: 15px;
+    font-size: 1.2em;
+    border-radius: 5px;
+    color: #222;
+    text-decoration: none;
+}
+
+.resource-link:hover {
+    background-color: rgb(230, 230, 230);
+}
+
+#map-legend {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    background: rgba(255,255,255,0.85);
+    padding: 6px 16px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.legend-icon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
 }
 
 
